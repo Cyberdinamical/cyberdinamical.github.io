@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Player movement demo</title>
+<title>Project Karen</title>
 <style>
 	:root {
 		--panel: rgba(16, 19, 24, 0.88);
@@ -80,6 +80,7 @@
 		<tr><td>Legs</td><td id="hud-legs">-</td></tr>
 		<tr><td>Arms</td><td id="hud-arms">-</td></tr>
 		<tr><td>Parts</td><td id="hud-parts">-</td></tr>
+		<tbody id="hud-systems"></tbody>
 	</table>
 </div>
 <div id="crosshair" hidden></div>
@@ -90,18 +91,23 @@
 <div id="pause">
 	<div id="intro">
 		<div id="card">
-			<h1>Player movement demo</h1>
-			<p>A graybox test level for dialling in first person movement. Physics and movement run on Jolt Physics, compiled to WebAssembly, at a fixed 60 steps per second. There are no weapons or enemies yet.</p>
+			<h1>Project Karen</h1>
+			<p>A first person shooter in the making, between Call of Duty and a military simulation. Bullets are projectiles fired from the barrel, materials can be shot through, magazines are loaded round by round. Press <kbd>9</kbd> for the firing range.</p>
 			<div class="keys">
 				<span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> + mouse</span><span>Move and look</span>
-				<span><kbd>Shift</kbd></span><span>Sprint (forward only, uses stamina)</span>
-				<span><kbd>Space</kbd></span><span>Jump</span>
-				<span><kbd>C</kbd></span><span>Crouch (hold)</span>
-				<span><kbd>X</kbd></span><span>Slow walk (hold)</span>
-				<span><kbd>1</kbd> to <kbd>8</kbd>, <kbd>0</kbd></span><span>Jump to a test area, or back to the start</span>
+				<span><kbd>Shift</kbd></span><span>Sprint. With <kbd>C</kbd> held: crouch sprint</span>
+				<span><kbd>C</kbd> <kbd>X</kbd></span><span>Crouch, slow walk (hold)</span>
+				<span><kbd>Q</kbd> <kbd>E</kbd></span><span>Lean left, lean right (hold)</span>
+				<span><kbd>Space</kbd></span><span>Vault over the obstacle you are looking at</span>
+				<span><kbd>Left mouse</kbd> <kbd>Right mouse</kbd></span><span>Fire, aim down the sights</span>
+				<span><kbd>F</kbd></span><span>Fire mode: single, automatic, safe</span>
+				<span><kbd>R</kbd></span><span>Change magazine, or carry on where you were interrupted</span>
+				<span><kbd>L</kbd></span><span>Press loose rounds into a magazine, one at a time (hold)</span>
+				<span><kbd>M</kbd></span><span>Check the magazine</span>
+				<span><kbd>1</kbd> to <kbd>9</kbd>, <kbd>0</kbd></span><span>Go to a test area (9 is the firing range), or back to the start</span>
 				<span><kbd>T</kbd> <kbd>V</kbd> <kbd>H</kbd></span><span>Third person view, front view, hide the body</span>
 				<span><kbd>G</kbd> <kbd>B</kbd></span><span>Debug arrows, head bob</span>
-				<span><kbd>R</kbd> <kbd>P</kbd></span><span>Record a run, play it back</span>
+				<span><kbd>[</kbd> <kbd>]</kbd></span><span>Record a run, play it back</span>
 				<span><kbd>Esc</kbd></span><span>Pause and open the tuning panel</span>
 			</div>
 			<button id="play" disabled>Loading…</button>
@@ -119,7 +125,6 @@
 		</div>
 		<h3>View</h3>
 		<div id="view-rows"></div>
-		<h3>Movement</h3>
 		<div id="param-rows"></div>
 	</div>
 </div>
